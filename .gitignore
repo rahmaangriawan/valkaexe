@@ -1,0 +1,11 @@
+node_modules
+dist/
+out/
+bin/
+obj/
+.DS_Store
+._*
+*.bun-build
+*.exe
+*.zip
+*.log
