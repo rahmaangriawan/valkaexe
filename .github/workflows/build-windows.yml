@@ -85,6 +85,7 @@ jobs:
           gh release view $tag *> $null
           if ($LASTEXITCODE -eq 0) {
             gh release upload $tag @assets --clobber
+            gh release edit $tag --latest
           } else {
-            gh release create $tag @assets --target "${{ github.sha }}" --title "Palka $tag (Windows x64)" --notes "Self-contained Windows x64 build (Palka.exe + palka-daemon.exe + install.ps1 + zero-config one-line installers)."
+            gh release create $tag @assets --latest --target "${{ github.sha }}" --title "Palka $tag (Windows x64)" --notes "Self-contained Windows x64 build (Palka.exe + palka-daemon.exe + install.ps1 + zero-config one-line installers)."
           }
