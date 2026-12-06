@@ -45,11 +45,24 @@ Requires [Bun](https://bun.sh) and [.NET 8 SDK](https://dotnet.microsoft.com/dow
 ```
 
 ### One-line Terminal Install on Windows (Recommended for testers — no Bun / .NET SDK needed)
-Once a GitHub Release (`v*` tag or workflow `create_release: true`) is published from `.github/workflows/build-windows.yml`, run in PowerShell on Windows 10/11:
+Push this repo to GitHub and `.github/workflows/build-windows.yml` will automatically build and publish a GitHub Release with pre-configured one-line installers (`get.ps1` and `install.sh` baked with your repository slug — no extra env vars required):
+
+**Windows PowerShell (standard Windows 10/11 Terminal):**
 ```powershell
-$env:PALKA_GH_REPO = "<OWNER>/<REPO>"
-irm https://raw.githubusercontent.com/<OWNER>/<REPO>/main/scripts/install-from-github.ps1 | iex
+irm https://github.com/<OWNER>/<REPO>/releases/latest/download/get.ps1 | iex
 ```
+
+**Git Bash / MSYS2 / WSL on Windows:**
+```sh
+curl -fsSL https://github.com/<OWNER>/<REPO>/releases/latest/download/install.sh | sh
+```
+
+**Windows Command Prompt (`cmd.exe`):**
+```cmd
+powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://github.com/<OWNER>/<REPO>/releases/latest/download/get.ps1 | iex"
+```
+
+> Want an even shorter vanity URL like `https://palka.example.com/install.sh`? Point a Cloudflare Worker / GitHub Pages custom domain redirect to those `/releases/latest/download/get.ps1` and `/releases/latest/download/install.sh` URLs.
 
 ### Per-user Install from Local Zip / Build (No Admin)
 ```powershell
